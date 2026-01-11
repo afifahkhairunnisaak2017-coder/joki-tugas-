@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joki by Lobell - Layanan Akademik & Kreatif Terlengkap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff3366',
+                        secondary: '#4433ff',
+                        accent: '#ffcc00'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .animated-gradient {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass-effect {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-active {
+            background-color: #ff3366 !important;
+            color: white !important;
+            box-shadow: 0 10px 15px -3px rgba(255, 51, 102, 0.4);
+        }
+
+        .testimonial-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">L</div>
+                    <span class="text-xl font-extrabold tracking-tighter">Lobell<span class="text-primary">.</span></span>
+                </div>
+                
+                <div class="hidden lg:flex space-x-8 font-semibold text-sm">
+                    <a href="#home" class="hover:text-primary transition-colors">Beranda</a>
+                    <a href="#services" class="hover:text-primary transition-colors">Layanan</a>
+                    <a href="#testimonials" class="hover:text-primary transition-colors">Testimoni</a>
+                    <a href="#calculator" class="hover:text-primary transition-colors">Cek Harga</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-white/20 transition-colors">
+                        <i id="theme-icon" class="fas fa-moon"></i>
+                    </button>
+                    <a href="https://wa.me/6281319855206" class="bg-primary text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-primary/30 hover:scale-105 transition-transform">
+                        Chat Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 overflow-hidden animated-gradient">
+        <div class="max-w-7xl mx-auto px-4 text-center text-white z-10 relative">
+            <div class="inline-block bg-white/20 px-4 py-1 rounded-full text-sm font-semibold mb-6 border border-white/30">
+                ✨ Jasa Joki Paling Lengkap Se-Indonesia
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+                Tugas Beres, <br> <span class="text-accent underline decoration-white italic">Liburan Tenang!</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl opacity-90 mb-10">
+                Solusi joki <b>Quiz Real-time</b>, <b>Skripsi</b>, <b>Photoshoot</b>, hingga <b>Videoshoot</b>. Apapun tugasnya, tim Joki by Lobell siap membantu!
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://wa.me/6281319855206?text=Halo%20Lobell%2C%20saya%20ingin%20konsultasi%20tugas." class="bg-white text-primary px-10 py-4 rounded-2xl font-bold text-lg shadow-2xl hover:bg-accent hover:text-black transition-all flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp"></i> Order Sekarang
+                </a>
+                <a href="#testimonials" class="bg-black/20 backdrop-blur px-10 py-4 rounded-2xl font-bold text-lg border border-white/30 hover:bg-black/40 transition-all">
+                    Lihat Testimoni
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute -bottom-10 left-0 w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="currentColor" class="text-slate-50 dark:text-slate-950" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4 italic">Layanan Tanpa Batas</h2>
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <button onclick="switchTab('academic')" class="tab-btn px-6 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 font-bold transition-all" data-tab="academic">Akademik & Quiz</button>
+                <button onclick="switchTab('multimedia')" class="tab-btn px-6 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 font-bold transition-all" data-tab="multimedia">Multimedia & Shoot</button>
+                <button onclick="switchTab('design')" class="tab-btn px-6 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 font-bold transition-all" data-tab="design">Desain Kreatif</button>
+            </div>
+        </div>
+
+        <div id="service-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- JS Injection -->
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-slate-100 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">Suara <span class="text-primary">Pelanggan</span></h2>
+                <p class="text-slate-500">Lebih dari 500+ mahasiswa telah membuktikan kualitas Joki by Lobell.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testi 1 -->
+                <div class="testimonial-card bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-8">"Bantu quiz real-time nya gokil! Fast respon banget, dapet nilai 95 buat kuis kalkulus. Recommended buat yang deadliner!"</p>
+                    <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">FA</div>
+                        <div>
+                            <h5 class="font-bold">Fajar Ardiansyah</h5>
+                            <p class="text-xs opacity-60">Mahasiswa Teknik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 2 -->
+                <div class="testimonial-card bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-8">"Layanan photoshoot tugas prakteknya sangat profesional. Gak perlu pusing sewa kamera, tim Lobell dateng bawa alat lengkap. Hasilnya cinematic parah!"</p>
+                    <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-600 rounded-full flex items-center justify-center text-white font-bold">SN</div>
+                        <div>
+                            <h5 class="font-bold">Siti Nurhaliza</h5>
+                            <p class="text-xs opacity-60">Mahasiswa Ilmu Komunikasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 3 -->
+                <div class="testimonial-card bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-8">"PPT buat sidang skripsi dibuat estetik banget. Dosen penguji sampe nanya bikin dimana. Revisinya juga cepet dan gratis. Sukses terus Lobell!"</p>
+                    <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-600 rounded-full flex items-center justify-center text-white font-bold">DW</div>
+                        <div>
+                            <h5 class="font-bold">Dwi Wahyudi</h5>
+                            <p class="text-xs opacity-60">Alumni S1 Ekonomi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 4 -->
+                <div class="testimonial-card bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-8">"Bantu olah data SPSS buat skripsi bener-bener nolong. Dijelasin juga cara bacanya biar pas ditanya dosen bisa jawab. Makasih kak!"</p>
+                    <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-full flex items-center justify-center text-white font-bold">KA</div>
+                        <div>
+                            <h5 class="font-bold">Kevin Anggara</h5>
+                            <p class="text-xs opacity-60">Mahasiswa Psikologi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 5 -->
+                <div class="testimonial-card bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-8">"Videoshoot buat konten tugas akhir lancar jaya. Timnya kreatif, bantu arahin gaya juga. Editornya juga jago, revisinya telaten."</p>
+                    <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">MR</div>
+                        <div>
+                            <h5 class="font-bold">Maya Rosita</h5>
+                            <p class="text-xs opacity-60">Mahasiswa DKV</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 6 -->
+                <div class="testimonial-card bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-8">"Coding landing page buat tugas kuliah dapet nilai A+. Clean code dan gampang dipahami penjelasannya. Joki IT paling mantap!"</p>
+                    <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-gray-700 to-black rounded-full flex items-center justify-center text-white font-bold">JS</div>
+                        <div>
+                            <h5 class="font-bold">Joko Susilo</h5>
+                            <p class="text-xs opacity-60">Mahasiswa Informatika</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/6281319855206" class="inline-block bg-primary text-white px-8 py-3 rounded-2xl font-bold shadow-lg shadow-primary/30 hover:scale-105 transition-transform">
+                    Gabung Jadi Testimoni Berikutnya!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator" class="py-24 px-4">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-8 md:p-12 rounded-[2.5rem] shadow-2xl border border-slate-100 dark:border-slate-700">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-extrabold mb-2 text-primary uppercase tracking-tighter italic">Cek Estimasi Harga</h2>
+                <p class="text-slate-500">Transparansi harga sesuai budget mahasiswa.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-3 uppercase opacity-60 tracking-wider">Kategori Layanan</label>
+                        <select id="category" onchange="calculatePrice()" class="w-full bg-slate-100 dark:bg-slate-700 p-4 rounded-xl outline-none focus:ring-2 ring-primary border-none font-semibold">
+                            <option value="1">Akademik / Quiz</option>
+                            <option value="2.5">Multimedia (Shoot/Video)</option>
+                            <option value="1.5">Desain Kreatif</option>
+                            <option value="2">IT & Coding</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-3 uppercase opacity-60 tracking-wider">Level Pendidikan</label>
+                        <select id="level" onchange="calculatePrice()" class="w-full bg-slate-100 dark:bg-slate-700 p-4 rounded-xl outline-none focus:ring-2 ring-primary border-none font-semibold">
+                            <option value="15000">SD / SMP / SMA</option>
+                            <option value="60000" selected>Kuliah (D3/S1)</option>
+                            <option value="120000">Kuliah (S2/S3)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-primary/5 to-secondary/5 p-10 rounded-[2rem] flex flex-col items-center justify-center text-center border border-dashed border-primary/20">
+                    <span class="text-xs font-bold text-primary uppercase mb-2">Mulai Dari</span>
+                    <div id="result-price" class="text-5xl font-black text-slate-900 dark:text-white mb-8">Rp 60.000</div>
+                    <a id="calc-wa" href="https://wa.me/6281319855206" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-xl shadow-primary/40 hover:-translate-y-1 transition-transform">
+                        Konsultasi Detail
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 pt-20 pb-10 border-t border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-8">
+                <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-primary/20">L</div>
+                <span class="text-3xl font-black">Lobell<span class="text-primary">.</span></span>
+            </div>
+            <p class="text-slate-500 max-w-md mx-auto mb-10 text-sm">Teman setia perjalanan akademik dan kreatifmu. Profesional, Amanah, dan Terpercaya.</p>
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="https://wa.me/6281319855206" class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-500 hover:bg-primary hover:text-white transition-all"><i class="fab fa-whatsapp text-xl"></i></a>
+                <a href="#" class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-500 hover:bg-primary hover:text-white transition-all"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-500 hover:bg-primary hover:text-white transition-all"><i class="fab fa-tiktok text-xl"></i></a>
+            </div>
+            <div class="text-slate-400 text-[10px] flex flex-wrap justify-center gap-x-8 gap-y-2 uppercase tracking-widest font-bold border-t border-slate-100 dark:border-slate-800 pt-10">
+                <span>DANA</span><span>GOPAY</span><span>SHOPEEPAY</span><span>BANK TRANSFER</span>
+            </div>
+            <p class="text-slate-400 text-xs mt-10 italic">© 2024 Joki by Lobell. Partner Suksesmu! | 0813-1985-5206</p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <a href="https://wa.me/6281319855206" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white px-6 py-4 rounded-full font-bold shadow-2xl hover:scale-110 transition-transform flex items-center gap-3">
+        <i class="fab fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline">Ada Quiz Mendadak?</span>
+    </a>
+
+    <script>
+        const servicesData = {
+            academic: [
+                { title: "Bantu Quiz Real-time", icon: "fa-bolt", color: "red", desc: "Siap standby bantu jawab soal quiz via WA secara langsung." },
+                { title: "Skripsi & Tesis", icon: "fa-graduation-cap", color: "purple", desc: "Bimbingan judul, naskah bab per bab hingga revisi sidang." },
+                { title: "Makalah & Jurnal", icon: "fa-file-alt", color: "blue", desc: "Penulisan ilmiah dengan sitasi resmi dan cek Turnitin." }
+            ],
+            multimedia: [
+                { title: "Photoshoot Tugas", icon: "fa-camera", color: "pink", desc: "Jasa foto profesional untuk praktek, produk, atau wisuda." },
+                { title: "Videoshoot Praktek", icon: "fa-video", color: "rose", desc: "Shooting video tugas praktek dengan alat standar studio." },
+                { title: "Video Editing", icon: "fa-cut", color: "indigo", desc: "Editing cinematic untuk tugas kreatif atau dokumentasi." }
+            ],
+            design: [
+                { title: "Desain PPT Sidang", icon: "fa-tv", color: "cyan", desc: "Slide presentasi estetik dan interaktif (Canva/PPT)." },
+                { title: "Logo & Branding", icon: "fa-palette", color: "orange", desc: "Desain visual untuk tugas kelompok atau kewirausahaan." },
+                { title: "CV ATS Friendly", icon: "fa-id-card", color: "emerald", desc: "Desain CV profesional agar lolos seleksi magang/kerja." }
+            ]
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                if (btn.dataset.tab === tabId) btn.classList.add('tab-active');
+            });
+
+            const container = document.getElementById('service-content');
+            container.innerHTML = servicesData[tabId].map(item => `
+                <div class="p-8 rounded-[2.5rem] bg-white dark:bg-slate-800 shadow-xl border border-transparent hover:border-primary transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-${item.color}-100 dark:bg-${item.color}-900 flex items-center justify-center text-${item.color}-600 mb-8 group-hover:rotate-12 transition-transform">
+                        <i class="fas ${item.icon} text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 italic tracking-tight">${item.title}</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-8">${item.desc}</p>
+                    <a href="https://wa.me/6281319855206?text=Halo%20Lobell%2C%20saya%20tertarik%20jasa%20${encodeURIComponent(item.title)}" class="text-primary font-bold text-sm flex items-center gap-2">
+                        Pesan Sekarang <i class="fas fa-chevron-right text-[10px]"></i>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function calculatePrice() {
+            const cat = parseFloat(document.getElementById('category').value);
+            const lvl = parseFloat(document.getElementById('level').value);
+            const total = cat * lvl;
+            const formatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(total);
+            document.getElementById('result-price').innerText = formatted;
+            
+            const msg = `Halo Lobell, saya cek di web estimasi jasa saya Rp ${formatted}. Bisa dibantu order?`;
+            document.getElementById('calc-wa').href = `https://wa.me/6281319855206?text=${encodeURIComponent(msg)}`;
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        }
+
+        window.onload = () => {
+            switchTab('academic');
+            calculatePrice();
+        };
+    </script>
+</body>
+</html>
